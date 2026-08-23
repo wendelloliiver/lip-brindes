@@ -1,0 +1,9 @@
+{
+  "name": "lipbrindes-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page da Lip Brindes — brindes personalizados",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}

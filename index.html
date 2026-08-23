@@ -5,245 +5,263 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Landing page profissional da Lip Brindes com produtos personalizados, benefícios e depoimentos." />
-  <meta name="theme-color" content="#0f4c81" />
+  <meta name="theme-color" content="#150e0e" />
   <title>Lip Brindes</title>
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/estilos.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/sections.css" />
+  <link rel="stylesheet" href="styles/animations.css" />
+  <link rel="stylesheet" href="styles/responsive.css" />
+  <script src="scripts/config.js" defer></script>
+  <script src="scripts/controle.js" defer></script>
 </head>
 
 <body>
-  <header class="hero" id="top">
-    <div class="container">
-      <nav class="topbar" aria-label="Navegação principal">
-        <a class="brand" href="#top">Lip Brindes</a>
-        <div class="topbar__links">
-          <a href="#beneficios">Benefícios</a>
-          <a href="#produtos">Produtos</a>
-          <a href="#depoimentos">Depoimentos</a>
-          <a href="#contato">Contato</a>
-        </div>
+  <!-- Ícones reutilizáveis (usados via <use href="#id">) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
+    <symbol id="icon-whatsapp" viewBox="0 0 16 16">
+      <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.949h.004c4.368 0 7.927-3.561 7.928-7.93a7.9 7.9 0 0 0-2.325-5.593zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.69-4.98c-.202-.101-1.202-.593-1.387-.66-.185-.069-.32-.101-.453.101-.133.2-.516.653-.632.78-.117.131-.232.148-.434.05-.201-.101-.849-.313-1.616-.997-.597-.533-1.002-1.192-1.119-1.392-.117-.2-.013-.31.088-.41.09-.09.202-.235.302-.35.101-.117.135-.198.202-.33.067-.133.033-.25-.017-.35-.05-.101-.453-1.09-.62-1.49-.162-.392-.325-.339-.453-.346-.118-.006-.253-.008-.389-.008-.135 0-.354.05-.54.254-.185.202-.708.692-.708 1.688s.723 1.948.825 2.08.101.133 1.422 2.17 3.447 3.045.482.209.859.335 1.151.428.484.154.924.133 1.272.08.388-.058 1.202-.493 1.372-.947.17-.453.17-.842.12-.92-.05-.077-.185-.12-.387-.221"/>
+    </symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24">
+      <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 3l7 2.6v5.2c0 4.7-3 8-7 10.2-4-2.2-7-5.5-7-10.2V5.6L12 3z"/>
+      <path d="m9 11.5 2 2 4-4.5"/>
+    </symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24">
+      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>
+      <path d="m18.5 15.5.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z"/>
+    </symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24">
+      <rect x="2.75" y="5.5" width="18.5" height="13" rx="2.5"/>
+      <path d="M2.75 10h18.5M6.5 14.5h4"/>
+    </symbol>
+  </svg>
+
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="#top">Lip<span>Brindes</span></a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#beneficios">Benefícios</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato">Contato</a>
       </nav>
 
-      <div class="hero__content">
-        <div class="hero__copy">
-          <h1>Transforme ideias em experiências memoráveis</h1>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Navegação do menu móvel">
+      <a href="#beneficios">Benefícios</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__content">
+        <div class="hero__copy" data-reveal>
+          <h1>Transforme ideias em <span class="text-gradient">experiências memoráveis</span></h1>
           <p>Descubra uma seleção curada de itens artesanais, de canecas de cerâmica a vestuário premium, cada um esperando seu toque pessoal.</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#produtos">Ver produtos</a>
             <a class="btn btn--whatsapp" href="#contato">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.949h.004c4.368 0 7.927-3.561 7.928-7.93a7.9 7.9 0 0 0-2.325-5.593zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.69-4.98c-.202-.101-1.202-.593-1.387-.66-.185-.069-.32-.101-.453.101-.133.2-.516.653-.632.78-.117.131-.232.148-.434.05-.201-.101-.849-.313-1.616-.997-.597-.533-1.002-1.192-1.119-1.392-.117-.2-.013-.31.088-.41.09-.09.202-.235.302-.35.101-.117.135-.198.202-.33.067-.133.033-.25-.017-.35-.05-.101-.453-1.09-.62-1.49-.162-.392-.325-.339-.453-.346-.118-.006-.253-.008-.389-.008-.135 0-.354.05-.54.254-.185.202-.708.692-.708 1.688s.723 1.948.825 2.08c.101.133 1.422 2.17 3.447 3.045.482.209.859.335 1.151.428.484.154.924.133 1.272.08.388-.058 1.202-.493 1.372-.947.17-.453.17-.842.12-.92-.05-.077-.185-.12-.387-.221"/></svg>
+              <svg aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
               Contato via WhatsApp
             </a>
           </div>
         </div>
 
-        <div class="hero__visual" aria-hidden="true">
-          <div class="hero__card hero__card--main">
+        <div class="hero__visual" data-reveal>
+          <div class="hero__card">
             <span class="hero__pill">Entrega rápida</span>
             <h2>Personalização profissional</h2>
             <p>Qualidade premium em cada detalhe.</p>
           </div>
-          
         </div>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="section" id="beneficios">
-      <div class="section-heading">
-        <p class="eyebrow">Benefícios</p>
-        <h2>Por que escolher a Lip Brindes?</h2>
-      </div>
-
-      <div class="card-grid">
-        <article class="info-card">
-          <span class="icon" aria-hidden="true">⚡</span>
-          <h3>Entrega rápida e segura</h3>
-          <p>Processo ágil e cuidado especial em cada etapa.</p>
-        </article>
-
-        <article class="info-card">
-          <span class="icon" aria-hidden="true">🛡️</span>
-          <h3>Personalização segura</h3>
-          <p>Suporte próximo para transformar sua ideia em um presente único.</p>
-        </article>
-
-        <article class="info-card">
-          <span class="icon" aria-hidden="true">✨</span>
-          <h3>Qualidade premium</h3>
-          <p>Materiais selecionados e acabamento refinado.</p>
-        </article>
-
-        <article class="info-card">
-          <span class="icon" aria-hidden="true">💳</span>
-          <h3>Pagamentos seguros</h3>
-          <p>Transações confiáveis com todos os cuidados necessários.</p>
-        </article>
       </div>
     </section>
 
-    <section class="section" id="produtos">
-      <div class="section-heading">
-        <p class="eyebrow">Recursos</p>
-        <h2>Coleção de produtos</h2>
-        <p>Itens requintados criados para seus momentos mais memoráveis.</p>
+    <section class="section" id="beneficios">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Benefícios</p>
+          <h2>Por que escolher a Lip Brindes?</h2>
+        </div>
+
+        <div class="card-grid">
+          <article class="info-card" data-reveal>
+            <span class="icon-chip" aria-hidden="true"><svg><use href="#icon-bolt"></use></svg></span>
+            <h3>Entrega rápida e segura</h3>
+            <p>Processo ágil e cuidado especial em cada etapa.</p>
+          </article>
+
+          <article class="info-card" data-reveal>
+            <span class="icon-chip" aria-hidden="true"><svg><use href="#icon-shield"></use></svg></span>
+            <h3>Personalização segura</h3>
+            <p>Suporte próximo para transformar sua ideia em um presente único.</p>
+          </article>
+
+          <article class="info-card" data-reveal>
+            <span class="icon-chip" aria-hidden="true"><svg><use href="#icon-sparkles"></use></svg></span>
+            <h3>Qualidade premium</h3>
+            <p>Materiais selecionados e acabamento refinado.</p>
+          </article>
+
+          <article class="info-card" data-reveal>
+            <span class="icon-chip" aria-hidden="true"><svg><use href="#icon-card"></use></svg></span>
+            <h3>Pagamentos seguros</h3>
+            <p>Transações confiáveis com todos os cuidados necessários.</p>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="product-grid">
-        <article class="product-card">
-          <img src="http://lorempixel.com.br/185/185/people" alt="Caneca personalizada em acabamento premium" />
-          <h3>Caneca Personalizada</h3>
-          <p>Cerâmica premium com gravação profunda para uma impressão única.</p>
-          <div class="product-card__actions">
-            <a class="btn btn--primary" href="#contato">Adicionar ao carrinho</a>
-            <a class="btn btn--whatsapp" href="#contato">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.949h.004c4.368 0 7.927-3.561 7.928-7.93a7.9 7.9 0 0 0-2.325-5.593zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.69-4.98c-.202-.101-1.202-.593-1.387-.66-.185-.069-.32-.101-.453.101-.133.2-.516.653-.632.78-.117.131-.232.148-.434.05-.201-.101-.849-.313-1.616-.997-.597-.533-1.002-1.192-1.119-1.392-.117-.2-.013-.31.088-.41.09-.09.202-.235.302-.35.101-.117.135-.198.202-.33.067-.133.033-.25-.017-.35-.05-.101-.453-1.09-.62-1.49-.162-.392-.325-.339-.453-.346-.118-.006-.253-.008-.389-.008-.135 0-.354.05-.54.254-.185.202-.708.692-.708 1.688s.723 1.948.825 2.08c.101.133 1.422 2.17 3.447 3.045.482.209.859.335 1.151.428.484.154.924.133 1.272.08.388-.058 1.202-.493 1.372-.947.17-.453.17-.842.12-.92-.05-.077-.185-.12-.387-.221"/></svg>
-              WhatsApp
-            </a>
-          </div>
-        </article>
+    <section class="section section--alt" id="produtos">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Recursos</p>
+          <h2>Coleção de produtos</h2>
+          <p>Itens requintados criados para seus momentos mais memoráveis.</p>
+        </div>
 
-        <article class="product-card">
-          <img src="http://lorempixel.com.br/185/185/people" alt="Camisa personalizada com impressão profissional" />
-          <h3>Camisa Personalizada</h3>
-          <p>Algodão orgânico encorpado com impressões customizadas DTG de nível profissional.</p>
-          <div class="product-card__actions">
-            <a class="btn btn--primary" href="#contato">Adicionar ao carrinho</a>
-            <a class="btn btn--whatsapp" href="#contato">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.949h.004c4.368 0 7.927-3.561 7.928-7.93a7.9 7.9 0 0 0-2.325-5.593zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.69-4.98c-.202-.101-1.202-.593-1.387-.66-.185-.069-.32-.101-.453.101-.133.2-.516.653-.632.78-.117.131-.232.148-.434.05-.201-.101-.849-.313-1.616-.997-.597-.533-1.002-1.192-1.119-1.392-.117-.2-.013-.31.088-.41.09-.09.202-.235.302-.35.101-.117.135-.198.202-.33.067-.133.033-.25-.017-.35-.05-.101-.453-1.09-.62-1.49-.162-.392-.325-.339-.453-.346-.118-.006-.253-.008-.389-.008-.135 0-.354.05-.54.254-.185.202-.708.692-.708 1.688s.723 1.948.825 2.08c.101.133 1.422 2.17 3.447 3.045.482.209.859.335 1.151.428.484.154.924.133 1.272.08.388-.058 1.202-.493 1.372-.947.17-.453.17-.842.12-.92-.05-.077-.185-.12-.387-.221"/></svg>
-              WhatsApp
-            </a>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <img src="http://lorempixel.com.br/185/185/people" alt="Produto personalizado para presentes especiais" />
-          <h3>Caneca Personalizada</h3>
-          <p>Cerâmica premium com gravação profunda para uma impressão única.</p>
-          <div class="product-card__actions">
-            <a class="btn btn--primary" href="#contato">Adicionar ao carrinho</a>
-            <a class="btn btn--whatsapp" href="#contato">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.949h.004c4.368 0 7.927-3.561 7.928-7.93a7.9 7.9 0 0 0-2.325-5.593zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.69-4.98c-.202-.101-1.202-.593-1.387-.66-.185-.069-.32-.101-.453.101-.133.2-.516.653-.632.78-.117.131-.232.148-.434.05-.201-.101-.849-.313-1.616-.997-.597-.533-1.002-1.192-1.119-1.392-.117-.2-.013-.31.088-.41.09-.09.202-.235.302-.35.101-.117.135-.198.202-.33.067-.133.033-.25-.017-.35-.05-.101-.453-1.09-.62-1.49-.162-.392-.325-.339-.453-.346-.118-.006-.253-.008-.389-.008-.135 0-.354.05-.54.254-.185.202-.708.692-.708 1.688s.723 1.948.825 2.08c.101.133 1.422 2.17 3.447 3.045.482.209.859.335 1.151.428.484.154.924.133 1.272.08.388-.058 1.202-.493 1.372-.947.17-.453.17-.842.12-.92-.05-.077-.185-.12-.387-.221"/></svg>
-              WhatsApp
-            </a>
-          </div>
-        </article>
+        <!-- Cards gerados automaticamente a partir de scripts/config.js -->
+        <div class="product-grid" id="products-list"></div>
       </div>
     </section>
 
     <section class="section" id="como-funciona">
-      <div class="section-heading">
-        <p class="eyebrow">Como funciona</p>
-        <h2>Passo a passo simples e profissional</h2>
-      </div>
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Como funciona</p>
+          <h2>Passo a passo simples e profissional</h2>
+        </div>
 
-      <div class="steps-grid">
-        <article class="step-card">
-          <span class="step-card__number">01</span>
-          <h3>Escolher um produto</h3>
-          <p>Selecione seu item do nosso catálogo.</p>
-        </article>
+        <div class="steps-grid">
+          <article class="step-card" data-reveal>
+            <span class="step-card__number">01</span>
+            <h3>Escolher um produto</h3>
+            <p>Selecione seu item do nosso catálogo.</p>
+          </article>
 
-        <article class="step-card">
-          <span class="step-card__number">02</span>
-          <h3>Enviar Artes</h3>
-          <p>Envie sua arte, ou nos conte a sua visão.</p>
-        </article>
+          <article class="step-card" data-reveal>
+            <span class="step-card__number">02</span>
+            <h3>Enviar Artes</h3>
+            <p>Envie sua arte, ou nos conte a sua visão.</p>
+          </article>
 
-        <article class="step-card">
-          <span class="step-card__number">03</span>
-          <h3>Aprovar Prévia</h3>
-          <p>Revise a prova digital antes da produção.</p>
-        </article>
+          <article class="step-card" data-reveal>
+            <span class="step-card__number">03</span>
+            <h3>Aprovar Prévia</h3>
+            <p>Revise a prova digital antes da produção.</p>
+          </article>
 
-        <article class="step-card">
-          <span class="step-card__number">04</span>
-          <h3>Entrega</h3>
-          <p>Relaxe enquanto produzimos e enviamos o seu produto.</p>
-        </article>
+          <article class="step-card" data-reveal>
+            <span class="step-card__number">04</span>
+            <h3>Entrega</h3>
+            <p>Relaxe enquanto produzimos e enviamos o seu produto.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section about-section" id="sobre">
-      <div class="about-content">
+    <section class="section about-section container" id="sobre">
+      <div class="about-content" data-reveal>
         <p class="eyebrow">Sobre</p>
         <h2>Uma empresa focada em transformar ideias em presentes únicos.</h2>
         <p>Nossa equipe está à disposição para dar vida às suas ideias. Criamos soluções personalizadas com atenção aos detalhes, estética premium e comunicação clara.</p>
       </div>
 
       <div class="stats-grid" aria-label="Estatísticas da empresa">
-        <div class="stat-card">
+        <div class="stat-card" data-reveal>
           <strong>24h</strong>
           <span>Resposta rápida</span>
         </div>
-        <div class="stat-card">
+        <div class="stat-card" data-reveal>
           <strong>100%</strong>
           <span>Personalização</span>
         </div>
-        <div class="stat-card">
+        <div class="stat-card" data-reveal>
           <strong>5★</strong>
           <span>Qualidade percebida</span>
         </div>
       </div>
     </section>
 
-    <section class="section" id="depoimentos">
-      <div class="section-heading">
-        <p class="eyebrow">Depoimentos</p>
-        <h2>O que os nossos clientes dizem</h2>
-      </div>
+    <section class="section section--alt" id="depoimentos">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Depoimentos</p>
+          <h2>O que os nossos clientes dizem</h2>
+        </div>
 
-      <div class="testimonial-grid">
-        <article class="testimonial-card">
-          <p>“A qualidade da caneca personalizada que pedi superou minhas expectativas. A gravação é precisa e parece extremamente premium. Presente perfeito!”</p>
-          <div>
-            <h3>Pessoa 1</h3>
-            <span>Programador Premium</span>
-          </div>
-        </article>
+        <div class="testimonial-grid">
+          <article class="testimonial-card" data-reveal>
+            <p>“A qualidade da caneca personalizada que pedi superou minhas expectativas. A gravação é precisa e parece extremamente premium. Presente perfeito!”</p>
+            <div>
+              <h3>Pessoa 1</h3>
+              <span>Programador Premium</span>
+            </div>
+          </article>
 
-        <article class="testimonial-card">
-          <p>“Presente perfeito!”</p>
-          <div>
-            <h3>Pessoa 2</h3>
-            <span>Arquiteta</span>
-          </div>
-        </article>
+          <article class="testimonial-card" data-reveal>
+            <p>“Presente perfeito!”</p>
+            <div>
+              <h3>Pessoa 2</h3>
+              <span>Arquiteta</span>
+            </div>
+          </article>
 
-        <article class="testimonial-card">
-          <p>“A gravação é precisa e parece extremamente premium. Presente perfeito!”</p>
-          <div>
-            <h3>Pessoa 3</h3>
-            <span>Modelador</span>
-          </div>
-        </article>
+          <article class="testimonial-card" data-reveal>
+            <p>“A gravação é precisa e parece extremamente premium. Presente perfeito!”</p>
+            <div>
+              <h3>Pessoa 3</h3>
+              <span>Modelador</span>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section cta-section" id="contato">
-      <h2>Pronto para criar o seu produto personalizado?</h2>
-      <p>Nossa equipe está à disposição para dar vida às suas ideias. Inicie sua conversa conosco hoje!</p>
-      <a class="btn btn--whatsapp" href="https://wa.me/" target="_blank" rel="noreferrer">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.949h.004c4.368 0 7.927-3.561 7.928-7.93a7.9 7.9 0 0 0-2.325-5.593zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.69-4.98c-.202-.101-1.202-.593-1.387-.66-.185-.069-.32-.101-.453.101-.133.2-.516.653-.632.78-.117.131-.232.148-.434.05-.201-.101-.849-.313-1.616-.997-.597-.533-1.002-1.192-1.119-1.392-.117-.2-.013-.31.088-.41.09-.09.202-.235.302-.35.101-.117.135-.198.202-.33.067-.133.033-.25-.017-.35-.05-.101-.453-1.09-.62-1.49-.162-.392-.325-.339-.453-.346-.118-.006-.253-.008-.389-.008-.135 0-.354.05-.54.254-.185.202-.708.692-.708 1.688s.723 1.948.825 2.08c.101.133 1.422 2.17 3.447 3.045.482.209.859.335 1.151.428.484.154.924.133 1.272.08.388-.058 1.202-.493 1.372-.947.17-.453.17-.842.12-.92-.05-.077-.185-.12-.387-.221"/></svg>
-        Solicitar Orçamento no WhatsApp
-      </a>
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="cta-section" data-reveal>
+          <h2>Pronto para criar o seu produto personalizado?</h2>
+          <p>Nossa equipe está à disposição para dar vida às suas ideias. Inicie sua conversa conosco hoje!</p>
+          <a class="btn btn--whatsapp js-whatsapp-link" href="https://wa.me/" target="_blank" rel="noreferrer">
+            <svg aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+            Solicitar Orçamento no WhatsApp
+          </a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer__content">
-      <div>
-        <a class="brand" href="#top">Lip Brindes</a>
-        <p>copyrigth © Site feito por (Wendell Oliveira)</p>
+      <div class="footer__brand">
+        <a class="brand" href="#top">Lip<span>Brindes</span></a>
+        <p>Copyright © Site feito por (Wendell Oliveira)</p>
       </div>
-      <div class="footer__links">
+      <nav class="footer__links" aria-label="Links do rodapé">
         <a href="#beneficios">Benefícios</a>
         <a href="#produtos">Produtos</a>
         <a href="#depoimentos">Depoimentos</a>
-      </div>
+      </nav>
       <div class="footer__socials">
         <a href="#" aria-label="Instagram">Instagram</a>
         <a href="#" aria-label="LinkedIn">LinkedIn</a>
