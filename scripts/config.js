@@ -7,7 +7,7 @@ const SITE_CONFIG = {
 
   // Telefone do WhatsApp no formato internacional, apenas números.
   // Ex: "5511999999999" (55 = Brasil + DDD + número)
-  whatsappPhone: "",
+  whatsappPhone: "558393920624",
 
   // Mensagem padrão enviada ao clicar em botões de WhatsApp
   whatsappMessage: "Olá! Gostaria de um orçamento para brindes personalizados.",
